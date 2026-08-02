@@ -1,0 +1,23 @@
+Main Category,Shop Type,OSM Tag,OSM Value
+Traditional Retail,Grocery Store,shop,convenience
+Traditional Retail,Supermarket,shop,supermarket
+Traditional Retail,Bakery,shop,bakery
+Traditional Retail,Butcher,shop,butcher
+Traditional Retail,Greengrocer,shop,greengrocer
+Traditional Retail,Seafood Shop,shop,seafood
+Traditional Retail,Dairy Shop,shop,dairy
+Traditional Retail,Tea Shop,amenity,cafe
+Specialized Retail,Hardware Store,shop,hardware
+Specialized Retail,Electronics Store,shop,electronics
+Specialized Retail,Mobile Phone Shop,shop,mobile_phone
+Specialized Retail,Furniture Store,shop,furniture
+Specialized Retail,Jewellery Shop,shop,jewellery
+Specialized Retail,Clothing Store,shop,clothes
+Specialized Retail,Shoe Store,shop,shoes
+Modern Retail,Department Store,shop,department_store
+Modern Retail,Mall Shop,shop,mall
+Service,Hairdresser,shop,hairdresser
+Service,Beauty Salon,shop,beauty
+Service,Laundry,shop,laundry
+Service,Dry Cleaning,shop,dry_cleaning
+Service,Copy Shop,shop,copyshop
