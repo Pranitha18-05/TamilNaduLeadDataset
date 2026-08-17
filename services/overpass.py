@@ -25,6 +25,45 @@ HEADERS = {
 
 def build_query(city):
 
+    # ======================================================
+    # Salem, Tamil Nadu - exact OSM district relation
+    # ======================================================
+
+    if city.strip().lower() == "salem":
+
+        query = """
+        [out:json][timeout:180];
+
+        area(3601819322)->.searchArea;
+
+        (
+          node["shop"](area.searchArea);
+          way["shop"](area.searchArea);
+          relation["shop"](area.searchArea);
+
+          node["amenity"](area.searchArea);
+          way["amenity"](area.searchArea);
+          relation["amenity"](area.searchArea);
+
+          node["office"](area.searchArea);
+          way["office"](area.searchArea);
+          relation["office"](area.searchArea);
+
+          node["craft"](area.searchArea);
+          way["craft"](area.searchArea);
+          relation["craft"](area.searchArea);
+        );
+
+        out center tags;
+        """
+
+        return query
+
+
+    # ======================================================
+    # Existing logic for all other cities
+    # ======================================================
+
     query = f"""
     [out:json][timeout:180];
 
@@ -52,9 +91,6 @@ def build_query(city):
     """
 
     return query
-
-
-
 # ==========================================================
 # Convert OSM result into clean dictionary
 # ==========================================================

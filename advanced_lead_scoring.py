@@ -114,7 +114,7 @@ dataset.drop(
     inplace=True
 )
 dataset.to_excel(
-    "output/advanced_lead_scoring.xlsx",
+    "output/advanced_lead_scoring2.xlsx",
     index=False
 )
 

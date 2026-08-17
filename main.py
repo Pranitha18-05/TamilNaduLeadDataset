@@ -8,12 +8,12 @@ from services.overpass import get_all_businesses
 # ==========================================================
 
 cities_df = pd.read_csv(
-    "data/cities.csv"
+    "data/city.csv"
 )
 
 
 shop_types_df = pd.read_csv(
-    "data/shop_types.csv"
+    "data/shops.csv"
 )
 
 
@@ -298,7 +298,7 @@ final_columns = [
 dataset = dataset[final_columns]
 dataset.to_excel(
 
-    "output/tamilnadu_business_dataset.xlsx",
+    "output/sample_dataset.xlsx",
 
     index=False
 

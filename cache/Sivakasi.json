@@ -1,0 +1,98 @@
+{
+    "city": "Sivakasi",
+    "generated_on": "2026-08-05 13:46:45",
+    "total_businesses": 7,
+    "businesses": [
+        {
+            "osm_id": 13081502515,
+            "shop_name": "HD Crackers",
+            "city": "Sivakasi",
+            "address": "Location: 9.4625039, 77.8376997",
+            "latitude": 9.4625039,
+            "longitude": 77.8376997,
+            "search_query": "HD Crackers Location: 9.4625039, 77.8376997 Sivakasi",
+            "search_results": [],
+            "status": "pending",
+            "last_updated": null,
+            "error": null
+        },
+        {
+            "osm_id": 9570537483,
+            "shop_name": "Vasanth & Co",
+            "city": "Sivakasi",
+            "address": "Location: 9.4494017, 77.794209",
+            "latitude": 9.4494017,
+            "longitude": 77.794209,
+            "search_query": "Vasanth & Co Location: 9.4494017, 77.794209 Sivakasi",
+            "search_results": [],
+            "status": "pending",
+            "last_updated": null,
+            "error": null
+        },
+        {
+            "osm_id": 4949377952,
+            "shop_name": "Puppy's Bakery",
+            "city": "Sivakasi",
+            "address": "Location: 9.4564799, 77.7989429",
+            "latitude": 9.4564799,
+            "longitude": 77.7989429,
+            "search_query": "Puppy's Bakery Location: 9.4564799, 77.7989429 Sivakasi",
+            "search_results": [],
+            "status": "pending",
+            "last_updated": null,
+            "error": null
+        },
+        {
+            "osm_id": 4949348317,
+            "shop_name": "Cornation Bakery",
+            "city": "Sivakasi",
+            "address": "West car street, Sivakasi, Virudhunagar, 626123",
+            "latitude": 9.4509689,
+            "longitude": 77.7946074,
+            "search_query": "Cornation Bakery West car street, Sivakasi, Virudhunagar, 626123 Sivakasi",
+            "search_results": [],
+            "status": "pending",
+            "last_updated": null,
+            "error": null
+        },
+        {
+            "osm_id": 4949292791,
+            "shop_name": "Friends Bakery",
+            "city": "Sivakasi",
+            "address": "Location: 9.4496248, 77.7940319",
+            "latitude": 9.4496248,
+            "longitude": 77.7940319,
+            "search_query": "Friends Bakery Location: 9.4496248, 77.7940319 Sivakasi",
+            "search_results": [],
+            "status": "pending",
+            "last_updated": null,
+            "error": null
+        },
+        {
+            "osm_id": 4949292769,
+            "shop_name": "Sri Kaliswari Le Orchids",
+            "city": "Sivakasi",
+            "address": "Location: 9.4522665, 77.7913797",
+            "latitude": 9.4522665,
+            "longitude": 77.7913797,
+            "search_query": "Sri Kaliswari Le Orchids Location: 9.4522665, 77.7913797 Sivakasi",
+            "search_results": [],
+            "status": "pending",
+            "last_updated": null,
+            "error": null
+        },
+        {
+            "osm_id": 3534645618,
+            "shop_name": "Unknown",
+            "city": "Sivakasi",
+            "address": "Location: 9.3694038, 77.8000635",
+            "latitude": 9.3694038,
+            "longitude": 77.8000635,
+            "search_query": "Unknown Location: 9.3694038, 77.8000635 Sivakasi",
+            "search_results": [],
+            "status": "pending",
+            "last_updated": null,
+            "error": null
+        }
+    ]
+}

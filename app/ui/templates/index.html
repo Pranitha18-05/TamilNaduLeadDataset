@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Tamil Nadu Business Leads
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+</head>
+
+
+<body>
+
+<div class="app-shell">
+
+    <!-- ==================================================
+         SIDEBAR
+         ================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                TN
+            </div>
+
+            <div>
+
+                <h1>
+                    LeadFinder
+                </h1>
+
+                <span>
+                    Tamil Nadu Businesses
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-section">
+
+            <p class="section-label">
+                FILTERS
+            </p>
+
+
+            <!-- ==================================================
+            CITY MULTI SELECT
+            ================================================== -->
+       
+       <label>
+           Cities
+       </label>
+       
+       <div
+           id="cityMultiSelect"
+           class="multi-select"
+       >
+       
+           <button
+               type="button"
+               id="citySelectButton"
+               class="multi-select-button"
+           >
+               <span id="citySelectText">
+                   Select cities
+               </span>
+       
+               <span class="arrow">
+                   ▾
+               </span>
+           </button>
+       
+       
+           <div
+               id="cityOptions"
+               class="multi-select-options"
+           >
+           </div>
+       
+       </div>
+       
+       
+       <p class="helper">
+           Select one or multiple cities
+       </p>
+       
+       
+       <!-- ==================================================
+            SHOP TYPE MULTI SELECT
+            ================================================== -->
+       
+       <label>
+           Shop Types
+       </label>
+       
+       <div
+           id="shopTypeMultiSelect"
+           class="multi-select"
+       >
+       
+           <button
+               type="button"
+               id="shopTypeSelectButton"
+               class="multi-select-button"
+           >
+               <span id="shopTypeSelectText">
+                   Select shop types
+               </span>
+       
+               <span class="arrow">
+                   ▾
+               </span>
+           </button>
+       
+       
+           <div
+               id="shopTypeOptions"
+               class="multi-select-options"
+           >
+           </div>
+       
+       </div>
+       
+       
+       <p class="helper">
+           Select one or multiple shop types
+       </p>
+
+            
+            <button
+                id="applyButton"
+                class="apply-button"
+            >
+                Apply Filters
+            </button>
+
+
+            <button
+                id="clearButton"
+                class="clear-button"
+            >
+                Clear
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==================================================
+         MAIN
+         ================================================== -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="eyebrow">
+                    BUSINESS LEAD DATABASE
+                </p>
+
+                <h2>
+                    Find businesses by location and type
+                </h2>
+
+                <p class="subtitle">
+                    Select any number of cities and shop types
+                    to find matching businesses.
+                </p>
+
+            </div>
+
+
+            <div class="master-status">
+
+                <span class="status-dot"></span>
+
+                Master data loaded
+
+            </div>
+
+        </header>
+
+
+        <!-- SUMMARY -->
+
+        <section class="summary">
+
+            <div class="summary-card">
+
+                <span>
+                    Matching Businesses
+                </span>
+
+                <strong id="resultCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <span>
+                    Selected Cities
+                </span>
+
+                <strong id="selectedCityCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <span>
+                    Selected Shop Types
+                </span>
+
+                <strong id="selectedShopTypeCount">
+                    0
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS -->
+
+        <section class="results-card">
+
+            <div class="results-header">
+
+                <div>
+            
+                    <h3>
+                        Business Results
+                    </h3>
+            
+                    <p id="resultMessage">
+                        Select cities and shop types to begin.
+                    </p>
+            
+                </div>
+            
+            
+                <button
+                    id="downloadButton"
+                    class="download-button"
+                    disabled
+                >
+                    Download Excel
+                </button>
+            
+            </div>
+
+
+            <div
+                id="tableContainer"
+                class="table-container"
+            >
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        +
+                    </div>
+
+                    <h3>
+                        No filters selected
+                    </h3>
+
+                    <p>
+                        Choose one or more cities and shop types
+                        from the left panel.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="/static/app.js"></script>
+
+</body>
+
+</html>
