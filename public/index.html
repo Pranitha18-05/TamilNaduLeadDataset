@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Tamil Nadu Business Leads
+    </title>
+
+
+    <!-- ==================================================
+         SHEETJS
+         Used only in the browser to create XLSX downloads
+         ================================================== -->
+
+    <script
+        src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js">
+    </script>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Inter,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background: #f5f7fb;
+
+            color: #172033;
+        }
+
+
+        .app {
+
+            min-height: 100vh;
+
+            display: flex;
+        }
+
+
+        /* ==================================================
+           SIDEBAR
+           ================================================== */
+
+        .sidebar {
+
+            width: 290px;
+
+            background: #111827;
+
+            color: white;
+
+            padding: 28px;
+
+            flex-shrink: 0;
+        }
+
+
+        .brand {
+
+            margin-bottom: 35px;
+        }
+
+
+        .brand-name {
+
+            font-size: 22px;
+
+            font-weight: 800;
+        }
+
+
+        .brand-subtitle {
+
+            color: #9ca3af;
+
+            font-size: 12px;
+
+            margin-top: 4px;
+        }
+
+
+        .filter-title {
+
+            font-size: 11px;
+
+            letter-spacing: 1.5px;
+
+            color: #6b7280;
+
+            font-weight: 800;
+
+            margin-bottom: 16px;
+        }
+
+
+        .filter-label {
+
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+
+        .multi-select {
+
+            position: relative;
+
+            margin-bottom: 25px;
+        }
+
+
+        .select-button {
+
+            width: 100%;
+
+            min-height: 44px;
+
+            border: 1px solid #374151;
+
+            background: #1f2937;
+
+            color: #e5e7eb;
+
+            border-radius: 10px;
+
+            padding: 11px 13px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            cursor: pointer;
+
+            text-align: left;
+        }
+
+
+        .select-options {
+
+            display: none;
+
+            position: absolute;
+
+            left: 0;
+
+            right: 0;
+
+            top: calc(100% + 6px);
+
+            max-height: 280px;
+
+            overflow-y: auto;
+
+            background: #1f2937;
+
+            border: 1px solid #374151;
+
+            border-radius: 10px;
+
+            padding: 7px;
+
+            z-index: 20;
+        }
+
+
+        .select-options.open {
+
+            display: block;
+        }
+
+
+        .option {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding: 9px;
+
+            border-radius: 7px;
+
+            color: #d1d5db;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+
+        .option:hover {
+
+            background: #374151;
+        }
+
+
+        .option input {
+
+            accent-color: #2563eb;
+        }
+
+
+        .filter-button {
+
+            width: 100%;
+
+            border: none;
+
+            border-radius: 10px;
+
+            padding: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+
+        .apply {
+
+            background: #2563eb;
+
+            color: white;
+        }
+
+
+        .clear {
+
+            background: transparent;
+
+            border: 1px solid #374151;
+
+            color: #d1d5db;
+
+            margin-top: 10px;
+        }
+
+
+        /* ==================================================
+           MAIN
+           ================================================== */
+
+        .main {
+
+            flex: 1;
+
+            padding: 36px;
+
+            min-width: 0;
+        }
+
+
+        .header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            align-items: flex-start;
+
+            margin-bottom: 28px;
+        }
+
+
+        .eyebrow {
+
+            font-size: 11px;
+
+            color: #2563eb;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 8px;
+        }
+
+
+        h1 {
+
+            margin: 0;
+
+            font-size: 30px;
+        }
+
+
+        .subtitle {
+
+            margin-top: 7px;
+
+            color: #64748b;
+
+            font-size: 14px;
+        }
+
+
+        .download {
+
+            border: none;
+
+            background: #16a34a;
+
+            color: white;
+
+            padding: 11px 17px;
+
+            border-radius: 9px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+
+        .download:disabled {
+
+            background: #cbd5e1;
+
+            cursor: not-allowed;
+        }
+
+
+        /* ==================================================
+           SUMMARY
+           ================================================== */
+
+        .summary {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 16px;
+
+            margin-bottom: 22px;
+        }
+
+
+        .summary-card {
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 14px;
+
+            padding: 19px;
+        }
+
+
+        .summary-card span {
+
+            display: block;
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .summary-card strong {
+
+            font-size: 26px;
+        }
+
+
+        /* ==================================================
+           RESULTS
+           ================================================== */
+
+        .results-card {
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 15px;
+
+            overflow: hidden;
+        }
+
+
+        .results-header {
+
+            padding: 20px;
+
+            border-bottom: 1px solid #eef2f7;
+        }
+
+
+        .results-header h2 {
+
+            margin: 0 0 5px;
+
+            font-size: 17px;
+        }
+
+
+        .results-header p {
+
+            margin: 0;
+
+            color: #64748b;
+
+            font-size: 12px;
+        }
+
+
+        .table-wrapper {
+
+            overflow: auto;
+
+            max-height: 650px;
+        }
+
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            font-size: 13px;
+        }
+
+
+        th {
+
+            position: sticky;
+
+            top: 0;
+
+            background: #f8fafc;
+
+            padding: 12px 15px;
+
+            text-align: left;
+
+            font-size: 11px;
+
+            color: #64748b;
+
+            text-transform: uppercase;
+
+            white-space: nowrap;
+
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+
+        td {
+
+            padding: 12px 15px;
+
+            border-bottom: 1px solid #f1f5f9;
+
+            white-space: nowrap;
+        }
+
+
+        tr:hover td {
+
+            background: #f8fafc;
+        }
+
+
+        a {
+
+            color: #2563eb;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+
+        .priority-high {
+
+            color: #16a34a;
+
+            font-weight: 800;
+        }
+
+
+        .priority-medium {
+
+            color: #d97706;
+
+            font-weight: 800;
+        }
+
+
+        .priority-low {
+
+            color: #64748b;
+
+            font-weight: 700;
+        }
+
+
+        .empty {
+
+            padding: 90px 20px;
+
+            text-align: center;
+
+            color: #64748b;
+        }
+
+
+        .empty strong {
+
+            display: block;
+
+            color: #334155;
+
+            margin-bottom: 7px;
+        }
+
+
+        /* ==================================================
+           RESPONSIVE
+           ================================================== */
+
+        @media (
+            max-width: 900px
+        ) {
+
+            .app {
+
+                display: block;
+            }
+
+
+            .sidebar {
+
+                width: 100%;
+            }
+
+
+            .main {
+
+                padding: 22px;
+            }
+
+
+            .summary {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .header {
+
+                display: block;
+            }
+
+
+            .download {
+
+                margin-top: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+    <!-- ==================================================
+         SIDEBAR
+         ================================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-name">
+                LeadFinder
+            </div>
+
+            <div class="brand-subtitle">
+                Tamil Nadu Business Leads
+            </div>
+
+        </div>
+
+
+        <div class="filter-title">
+            FILTERS
+        </div>
+
+
+        <!-- CITY -->
+
+        <label class="filter-label">
+            Cities
+        </label>
+
+
+        <div class="multi-select">
+
+            <button
+                id="cityButton"
+                class="select-button"
+                type="button"
+            >
+
+                <span id="cityText">
+                    Select cities
+                </span>
+
+                <span>
+                    ▾
+                </span>
+
+            </button>
+
+
+            <div
+                id="cityOptions"
+                class="select-options"
+            >
+            </div>
+
+        </div>
+
+
+        <!-- SHOP TYPE -->
+
+        <label class="filter-label">
+            Shop Types
+        </label>
+
+
+        <div class="multi-select">
+
+            <button
+                id="shopTypeButton"
+                class="select-button"
+                type="button"
+            >
+
+                <span id="shopTypeText">
+                    Select shop types
+                </span>
+
+                <span>
+                    ▾
+                </span>
+
+            </button>
+
+
+            <div
+                id="shopTypeOptions"
+                class="select-options"
+            >
+            </div>
+
+        </div>
+
+
+        <button
+            id="applyButton"
+            class="filter-button apply"
+        >
+            Apply Filters
+        </button>
+
+
+        <button
+            id="clearButton"
+            class="filter-button clear"
+        >
+            Clear
+        </button>
+
+    </aside>
+
+
+    <!-- ==================================================
+         MAIN
+         ================================================== -->
+
+    <main class="main">
+
+
+        <div class="header">
+
+            <div>
+
+                <div class="eyebrow">
+                    BUSINESS LEAD DATABASE
+                </div>
+
+                <h1>
+                    Find Business Leads
+                </h1>
+
+                <div class="subtitle">
+                    Filter by any number of cities and
+                    shop types.
+                </div>
+
+            </div>
+
+
+            <button
+                id="downloadButton"
+                class="download"
+                disabled
+            >
+                Download Excel
+            </button>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="summary">
+
+            <div class="summary-card">
+
+                <span>
+                    Matching Businesses
+                </span>
+
+                <strong id="resultCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <span>
+                    Selected Cities
+                </span>
+
+                <strong id="cityCount">
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="summary-card">
+
+                <span>
+                    Selected Shop Types
+                </span>
+
+                <strong id="shopTypeCount">
+                    0
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESULTS -->
+
+        <section class="results-card">
+
+            <div class="results-header">
+
+                <h2>
+                    Business Results
+                </h2>
+
+                <p id="message">
+                    Select cities and shop types
+                    to begin.
+                </p>
+
+            </div>
+
+
+            <div
+                id="results"
+                class="table-wrapper"
+            >
+
+                <div class="empty">
+
+                    <strong>
+                        No filters selected
+                    </strong>
+
+                    Select one or more cities and
+                    shop types.
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    // =====================================================
+    // STATE
+    // =====================================================
+
+    let businesses = [];
+
+    let selectedCities = new Set();
+
+    let selectedShopTypes = new Set();
+
+    let currentResults = [];
+
+
+    // =====================================================
+    // ELEMENTS
+    // =====================================================
+
+    const cityButton =
+        document.getElementById(
+            "cityButton"
+        );
+
+
+    const cityText =
+        document.getElementById(
+            "cityText"
+        );
+
+
+    const cityOptions =
+        document.getElementById(
+            "cityOptions"
+        );
+
+
+    const shopTypeButton =
+        document.getElementById(
+            "shopTypeButton"
+        );
+
+
+    const shopTypeText =
+        document.getElementById(
+            "shopTypeText"
+        );
+
+
+    const shopTypeOptions =
+        document.getElementById(
+            "shopTypeOptions"
+        );
+
+
+    const applyButton =
+        document.getElementById(
+            "applyButton"
+        );
+
+
+    const clearButton =
+        document.getElementById(
+            "clearButton"
+        );
+
+
+    const downloadButton =
+        document.getElementById(
+            "downloadButton"
+        );
+
+
+    const resultCount =
+        document.getElementById(
+            "resultCount"
+        );
+
+
+    const cityCount =
+        document.getElementById(
+            "cityCount"
+        );
+
+
+    const shopTypeCount =
+        document.getElementById(
+            "shopTypeCount"
+        );
+
+
+    const message =
+        document.getElementById(
+            "message"
+        );
+
+
+    const resultsContainer =
+        document.getElementById(
+            "results"
+        );
+
+
+    // =====================================================
+    // LOAD DATA
+    // =====================================================
+
+    async function loadData() {
+
+        try {
+
+            const response =
+                await fetch(
+                    "./businesses.json"
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Failed to load businesses.json"
+                );
+
+            }
+
+
+            businesses =
+                await response.json();
+
+
+            buildFilters();
+
+
+        } catch (error) {
+
+            console.error(error);
+
+
+            message.textContent =
+                "Unable to load business data.";
+
+        }
+
+    }
+
+
+    // =====================================================
+    // BUILD FILTERS
+    // =====================================================
+
+    function buildFilters() {
+
+        const cities =
+            [
+                ...new Set(
+                    businesses
+                        .map(
+                            row => row.city
+                        )
+                        .filter(
+                            value => value
+                        )
+                )
+            ]
+            .sort();
+
+
+        const shopTypes =
+            [
+                ...new Set(
+                    businesses
+                        .map(
+                            row => row.shop_type
+                        )
+                        .filter(
+                            value => value
+                        )
+                )
+            ]
+            .sort();
+
+
+        cities.forEach(
+            city => {
+
+                addOption(
+                    cityOptions,
+                    city,
+                    selectedCities,
+                    updateCityText
+                );
+
+            }
+        );
+
+
+        shopTypes.forEach(
+            shopType => {
+
+                addOption(
+                    shopTypeOptions,
+                    shopType,
+                    selectedShopTypes,
+                    updateShopTypeText
+                );
+
+            }
+        );
+
+    }
+
+
+    // =====================================================
+    // ADD CHECKBOX
+    // =====================================================
+
+    function addOption(
+        container,
+        value,
+        selectedSet,
+        updateFunction
+    ) {
+
+        const label =
+            document.createElement(
+                "label"
+            );
+
+
+        label.className =
+            "option";
+
+
+        const checkbox =
+            document.createElement(
+                "input"
+            );
+
+
+        checkbox.type =
+            "checkbox";
+
+
+        checkbox.value =
+            value;
+
+
+        checkbox.addEventListener(
+            "change",
+            () => {
+
+                if (checkbox.checked) {
+
+                    selectedSet.add(
+                        value
+                    );
+
+                } else {
+
+                    selectedSet.delete(
+                        value
+                    );
+
+                }
+
+
+                updateFunction();
+
+
+            }
+        );
+
+
+        const text =
+            document.createElement(
+                "span"
+            );
+
+
+        text.textContent =
+            value;
+
+
+        label.appendChild(
+            checkbox
+        );
+
+
+        label.appendChild(
+            text
+        );
+
+
+        container.appendChild(
+            label
+        );
+
+    }
+
+
+    // =====================================================
+    // TEXT UPDATES
+    // =====================================================
+
+    function updateCityText() {
+
+        cityCount.textContent =
+            selectedCities.size;
+
+
+        if (
+            selectedCities.size === 0
+        ) {
+
+            cityText.textContent =
+                "Select cities";
+
+        } else if (
+            selectedCities.size === 1
+        ) {
+
+            cityText.textContent =
+                [...selectedCities][0];
+
+        } else {
+
+            cityText.textContent =
+                `${selectedCities.size} cities selected`;
+
+        }
+
+    }
+
+
+    function updateShopTypeText() {
+
+        shopTypeCount.textContent =
+            selectedShopTypes.size;
+
+
+        if (
+            selectedShopTypes.size === 0
+        ) {
+
+            shopTypeText.textContent =
+                "Select shop types";
+
+        } else if (
+            selectedShopTypes.size === 1
+        ) {
+
+            shopTypeText.textContent =
+                [...selectedShopTypes][0];
+
+        } else {
+
+            shopTypeText.textContent =
+                `${selectedShopTypes.size} shop types selected`;
+
+        }
+
+    }
+
+
+    // =====================================================
+    // DROPDOWNS
+    // =====================================================
+
+    cityButton.addEventListener(
+        "click",
+        event => {
+
+            event.stopPropagation();
+
+
+            cityOptions.classList.toggle(
+                "open"
+            );
+
+
+            shopTypeOptions.classList.remove(
+                "open"
+            );
+
+        }
+    );
+
+
+    shopTypeButton.addEventListener(
+        "click",
+        event => {
+
+            event.stopPropagation();
+
+
+            shopTypeOptions.classList.toggle(
+                "open"
+            );
+
+
+            cityOptions.classList.remove(
+                "open"
+            );
+
+        }
+    );
+
+
+    document.addEventListener(
+        "click",
+        () => {
+
+            cityOptions.classList.remove(
+                "open"
+            );
+
+
+            shopTypeOptions.classList.remove(
+                "open"
+            );
+
+        }
+    );
+
+
+    cityOptions.addEventListener(
+        "click",
+        event => {
+
+            event.stopPropagation();
+
+        }
+    );
+
+
+    shopTypeOptions.addEventListener(
+        "click",
+        event => {
+
+            event.stopPropagation();
+
+        }
+    );
+
+
+    // =====================================================
+    // APPLY FILTERS
+    // =====================================================
+
+    applyButton.addEventListener(
+        "click",
+        () => {
+
+            if (
+                selectedCities.size === 0
+                ||
+                selectedShopTypes.size === 0
+            ) {
+
+                currentResults = [];
+
+
+                resultCount.textContent =
+                    "0";
+
+
+                downloadButton.disabled =
+                    true;
+
+
+                message.textContent =
+                    "Select at least one city and one shop type.";
+
+
+                resultsContainer.innerHTML = `
+
+                    <div class="empty">
+
+                        <strong>
+                            Select both filters
+                        </strong>
+
+                        Choose one or more cities
+                        and shop types.
+
+                    </div>
+
+                `;
+
+
+                return;
+
+            }
+
+
+            currentResults =
+                businesses.filter(
+                    row =>
+
+                        selectedCities.has(
+                            row.city
+                        )
+
+                        &&
+
+                        selectedShopTypes.has(
+                            row.shop_type
+                        )
+                );
+
+
+            renderResults(
+                currentResults
+            );
+
+        }
+    );
+
+
+    // =====================================================
+    // RENDER RESULTS
+    // =====================================================
+
+    function renderResults(
+        records
+    ) {
+
+        resultCount.textContent =
+            records.length;
+
+
+        message.textContent =
+            `${records.length} matching businesses found.`;
+
+
+        downloadButton.disabled =
+            records.length === 0;
+
+
+        if (
+            records.length === 0
+        ) {
+
+            resultsContainer.innerHTML = `
+
+                <div class="empty">
+
+                    <strong>
+                        No matching businesses
+                    </strong>
+
+                    No records match your
+                    selected filters.
+
+                </div>
+
+            `;
+
+
+            return;
+
+        }
+
+
+        const columns = [
+
+            "city",
+            "tier",
+            "main_category",
+            "shop_type",
+            "shop_name",
+            "address",
+            "phone",
+            "website",
+            "latitude",
+            "longitude",
+            "osm_type",
+            "has_website",
+            "lead_percentage",
+            "lead_score",
+            "lead_priority",
+            "verified_website",
+            "facebook_link",
+            "instagram_link",
+            "email"
+
+        ];
+
+
+        let html =
+            "<table>";
+
+
+        html +=
+            "<thead><tr>";
+
+
+        columns.forEach(
+            column => {
+
+                html += `
+                    <th>
+                        ${formatName(column)}
+                    </th>
+                `;
+
+            }
+        );
+
+
+        html +=
+            "</tr></thead>";
+
+
+        html +=
+            "<tbody>";
+
+
+        records.forEach(
+            row => {
+
+                html +=
+                    "<tr>";
+
+
+                columns.forEach(
+                    column => {
+
+                        const value =
+                            row[column] ?? "";
+
+
+                        html +=
+                            `<td>${formatValue(
+                                column,
+                                value
+                            )}</td>`;
+
+                    }
+                );
+
+
+                html +=
+                    "</tr>";
+
+            }
+        );
+
+
+        html +=
+            "</tbody></table>";
+
+
+        resultsContainer.innerHTML =
+            html;
+
+    }
+
+
+    // =====================================================
+    // FORMAT VALUE
+    // =====================================================
+
+    function formatValue(
+        column,
+        value
+    ) {
+
+        const text =
+            String(value);
+
+
+        if (
+            [
+                "website",
+                "verified_website",
+                "facebook_link",
+                "instagram_link"
+            ].includes(column)
+            &&
+            text.startsWith(
+                "http"
+            )
+        ) {
+
+            const escaped =
+                escapeHtml(text);
+
+
+            return `
+                <a
+                    href="${escaped}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Open
+                </a>
+            `;
+
+        }
+
+
+        if (
+            column ===
+            "lead_priority"
+        ) {
+
+            const priority =
+                text.toLowerCase();
+
+
+            return `
+                <span
+                    class="priority-${priority}"
+                >
+                    ${escapeHtml(text)}
+                </span>
+            `;
+
+        }
+
+
+        return escapeHtml(
+            text
+        );
+
+    }
+
+
+    // =====================================================
+    // FORMAT COLUMN NAME
+    // =====================================================
+
+    function formatName(
+        value
+    ) {
+
+        return value
+            .replaceAll(
+                "_",
+                " "
+            )
+            .replace(
+                /\b\w/g,
+                character =>
+                    character.toUpperCase()
+            );
+
+    }
+
+
+    // =====================================================
+    // ESCAPE HTML
+    // =====================================================
+
+    function escapeHtml(
+        value
+    ) {
+
+        return String(value)
+            .replaceAll(
+                "&",
+                "&amp;"
+            )
+            .replaceAll(
+                "<",
+                "&lt;"
+            )
+            .replaceAll(
+                ">",
+                "&gt;"
+            )
+            .replaceAll(
+                '"',
+                "&quot;"
+            )
+            .replaceAll(
+                "'",
+                "&#039;"
+            );
+
+    }
+
+
+    // =====================================================
+    // CLEAR
+    // =====================================================
+
+    clearButton.addEventListener(
+        "click",
+        () => {
+
+            selectedCities.clear();
+
+            selectedShopTypes.clear();
+
+
+            document
+                .querySelectorAll(
+                    '.option input[type="checkbox"]'
+                )
+                .forEach(
+                    checkbox => {
+
+                        checkbox.checked =
+                            false;
+
+                    }
+                );
+
+
+            updateCityText();
+
+            updateShopTypeText();
+
+
+            currentResults = [];
+
+
+            resultCount.textContent =
+                "0";
+
+
+            downloadButton.disabled =
+                true;
+
+
+            message.textContent =
+                "Select cities and shop types to begin.";
+
+
+            resultsContainer.innerHTML = `
+
+                <div class="empty">
+
+                    <strong>
+                        No filters selected
+                    </strong>
+
+                    Select one or more cities
+                    and shop types.
+
+                </div>
+
+            `;
+
+        }
+    );
+
+
+    // =====================================================
+    // DOWNLOAD EXCEL
+    // =====================================================
+
+    downloadButton.addEventListener(
+        "click",
+        () => {
+
+            if (
+                currentResults.length === 0
+            ) {
+
+                return;
+
+            }
+
+
+            const columns = [
+
+                "city",
+                "tier",
+                "main_category",
+                "shop_type",
+                "shop_name",
+                "address",
+                "phone",
+                "website",
+                "latitude",
+                "longitude",
+                "osm_type",
+                "has_website",
+                "lead_percentage",
+                "lead_score",
+                "lead_priority",
+                "verified_website",
+                "facebook_link",
+                "instagram_link",
+                "email"
+
+            ];
+
+
+            const exportData =
+                currentResults.map(
+                    row => {
+
+                        const output = {};
+
+
+                        columns.forEach(
+                            column => {
+
+                                output[
+                                    column
+                                ] =
+                                    row[column] ?? "";
+
+                            }
+                        );
+
+
+                        return output;
+
+                    }
+                );
+
+
+            const worksheet =
+                XLSX.utils.json_to_sheet(
+                    exportData
+                );
+
+
+            const workbook =
+                XLSX.utils.book_new();
+
+
+            XLSX.utils.book_append_sheet(
+                workbook,
+                worksheet,
+                "Business Leads"
+            );
+
+
+            const cityPart =
+                selectedCities.size === 1
+                    ? [...selectedCities][0]
+                    : "multiple_cities";
+
+
+            const fileName =
+                `${cityPart}_business_leads.xlsx`;
+
+
+            XLSX.writeFile(
+                workbook,
+                fileName
+            );
+
+        }
+    );
+
+
+    // =====================================================
+    // START
+    // =====================================================
+
+    loadData();
+
+</script>
+
+
+</body>
+
+</html>
